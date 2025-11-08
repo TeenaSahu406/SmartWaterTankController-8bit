@@ -1,0 +1,323 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --secondary: #7c3aed;
+    --danger: #dc2626;
+    --success: #059669;
+    --warning: #d97706;
+    --dark: #1e293b;
+    --darker: #0f172a;
+    --light: #f8fafc;
+    --gray: #64748b;
+    --gray-light: #cbd5e1;
+}
+
+body {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--darker) 100%);
+    color: var(--light);
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header Styles */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.header h1 {
+    font-size: 2.5em;
+    color: var(--light);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.header p {
+    color: var(--gray-light);
+    font-size: 1.2em;
+    font-weight: 300;
+}
+
+/* Main Content Layout */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 1024px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Section Styles */
+.section {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    margin-bottom: 25px;
+}
+
+.section h2 {
+    color: var(--light);
+    margin-bottom: 20px;
+    font-size: 1.5em;
+    font-weight: 600;
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 10px;
+}
+
+/* Control Panel */
+.control-panel h3 {
+    color: var(--gray-light);
+    margin-bottom: 15px;
+    font-size: 1.2em;
+    font-weight: 500;
+}
+
+.control-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.control-btn {
+    padding: 15px 20px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--light);
+    font-size: 1em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: left;
+}
+
+.control-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+    border-color: var(--primary);
+}
+
+.control-btn.highlight {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border: none;
+    font-weight: 600;
+}
+
+.control-btn.highlight:hover {
+    background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+}
+
+/* Status Section */
+.status-section {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.status-text {
+    font-size: 1.1em;
+    color: var(--light);
+    margin-bottom: 15px;
+    font-weight: 500;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    border-left: 4px solid var(--primary);
+}
+
+.status-indicators {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.status-item {
+    padding: 10px 20px;
+    background: var(--dark);
+    border-radius: 25px;
+    font-size: 0.9em;
+    font-weight: 600;
+    border: 2px solid var(--gray);
+    transition: all 0.3s ease;
+    min-width: 120px;
+    text-align: center;
+}
+
+.status-item.active {
+    background: var(--success);
+    border-color: var(--success);
+    box-shadow: 0 0 10px rgba(5, 150, 105, 0.5);
+}
+
+.status-item.warning {
+    background: var(--warning);
+    border-color: var(--warning);
+}
+
+.status-item.warning.active {
+    background: var(--danger);
+    border-color: var(--danger);
+    box-shadow: 0 0 10px rgba(220, 38, 38, 0.5);
+    animation: pulse 0.5s infinite alternate;
+}
+
+/* Processor Styles */
+.processor-status {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.status-chip {
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: 500;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.status-chip.active {
+    background: rgba(37, 99, 235, 0.2);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.register-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+@media (max-width: 768px) {
+    .register-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.register {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.register:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.register-name {
+    font-size: 0.9em;
+    color: var(--gray-light);
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.register-value {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--light);
+}
+
+/* Code Display */
+.code-display {
+    background: #1a1a1a;
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid #333;
+    font-family: 'Courier New', monospace;
+    font-size: 0.95em;
+    line-height: 1.8;
+    min-height: 150px;
+    color: #00ff00;
+}
+
+.code-line {
+    padding: 5px 10px;
+    margin: 2px 0;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.code-line.active {
+    background: rgba(37, 99, 235, 0.2);
+    border-left: 3px solid var(--primary);
+}
+
+/* Timer Display */
+.timer-display {
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--warning), var(--danger));
+    border-radius: 15px;
+    font-size: 1.3em;
+    font-weight: 700;
+    margin-top: 20px;
+    display: none;
+    animation: pulse 1.5s infinite;
+    box-shadow: 0 5px 15px rgba(217, 119, 6, 0.3);
+}
+
+/* Animations */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.pulse {
+    animation: pulse 0.5s ease-in-out;
+}
+
+/* Demo Complete State */
+.demo-complete {
+    background: linear-gradient(135deg, var(--success), #10b981) !important;
+}
+
+.demo-complete:hover {
+    background: linear-gradient(135deg, #059669, #10b981) !important;
+}
